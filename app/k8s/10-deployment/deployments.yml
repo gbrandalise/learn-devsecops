@@ -97,6 +97,12 @@ spec:
   selector:
     matchLabels:
       app: devsecops
+  strategy:
+    type: RollingUpdate # RollingUpdate (default) = Primeiro cria PODs da nova versão conforme a porcentagem (default = 25%), depois deleta os PODs da versão antiga, até finalizar o update
+                        # Recreate = Primeiro deleta todos os PODs e recria novamente com a nova versão
+    rollingUpdate:
+      maxUnavailable: 50% # Máximo de PODs sendo deletados. Pode usar porcentagem ou valores inteiros
+      maxSurge: 50% # Máximo de PODs a mais sendo criados. Merece atenção quanto a quantidade de recursos disponíveis nos nodes, namespaces, etc.
   template:
     metadata:
       labels:
